@@ -27,6 +27,7 @@
 /app-education.html /programmes/ 301
 /insights /articles/ 301
 /insights/ /articles/ 301
+
 /mindsets/ /framework/types/ 301
 /types/ /framework/types/ 301
 /archetypes/ /framework/decision-making-styles/ 301
@@ -40,3 +41,7 @@
 /app-leadership/ /programmes/leadership/ 301
 /app-coaching/ /programmes/coaching/ 301
 /app-education/ /programmes/ 301
+/config/site-config.json /404.html 404
+/config/site-config.json/ /404.html 404
+/config /404.html 404
+/config/ /404.html 404
