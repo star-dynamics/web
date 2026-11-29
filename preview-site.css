@@ -21,6 +21,8 @@
   --page-gutter: clamp(20px, 4vw, 56px);
   --measure: 70ch;
   --content: 1120px;
+  /* Shared left/right content edge: 1120px column, or the side gutter when the viewport is narrower */
+  --content-pad: max(var(--page-gutter), calc((100% - var(--content)) / 2));
   --radius: 6px;
   --shadow: 0 1px 3px rgba(26, 24, 20, 0.06);
   --shadow-hover: 0 10px 28px rgba(26, 24, 20, 0.10);
@@ -144,7 +146,7 @@ h1, h2, h3, .page-title, .home-hero h1, .home-programmes h2,
   text-align: left;
   max-width: none;
   margin: 0;
-  padding: 36px var(--page-gutter) 32px;
+  padding: 36px var(--content-pad) 32px;
   position: relative;
   overflow: hidden;
 }
@@ -159,9 +161,9 @@ h1, h2, h3, .page-title, .home-hero h1, .home-programmes h2,
 }
 .home-hero > * {
   position: relative;
-  max-width: var(--content);
-  margin-left: auto;
-  margin-right: auto;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
 }
 .home-hero h1::before {
   content: "";
@@ -273,7 +275,7 @@ h1, h2, h3, .page-title, .home-hero h1, .home-programmes h2,
   min-height: 0;
   display: block;
   align-items: stretch;
-  padding: 44px var(--page-gutter) 36px;
+  padding: 44px var(--content-pad) 36px;
   background: var(--deep-ink);
   position: relative;
   overflow: hidden;
@@ -284,9 +286,9 @@ h1, h2, h3, .page-title, .home-hero h1, .home-programmes h2,
     radial-gradient(ellipse 40% 50% at 0% 100%, rgba(156, 122, 50, 0.08) 0%, transparent 55%);
 }
 .page-hero-inner {
-  max-width: var(--content);
+  max-width: none;
   width: 100%;
-  margin: 0 auto;
+  margin: 0;
   position: relative;
 }
 .page-eyebrow {
@@ -342,9 +344,9 @@ main {
   background: var(--bg);
 }
 .compare-wrap {
-  max-width: var(--content);
-  margin: 0 auto;
-  padding: 36px var(--page-gutter) 96px;
+  max-width: none;
+  margin: 0;
+  padding: 36px var(--content-pad) 96px;
 }
 .compare-wrap h2 {
   font-family: "Cormorant Garamond", serif;
@@ -563,16 +565,8 @@ main {
 .home-programmes {
   max-width: none;
   margin: 0;
-  padding: 28px var(--page-gutter) 72px;
+  padding: 28px var(--content-pad) 72px;
   background: var(--parchment);
-}
-.home-programmes > h2,
-.home-programmes > .sub,
-.home-programmes > .programme-grid,
-.home-programmes > p {
-  max-width: var(--content);
-  margin-left: auto;
-  margin-right: auto;
 }
 .home-programmes h2 {
   font-family: "Cormorant Garamond", serif;
@@ -633,9 +627,9 @@ footer::before {
   background: var(--star-bars);
 }
 .footer-inner {
-  max-width: var(--content);
-  margin: 0 auto;
-  padding: 64px var(--page-gutter) 40px;
+  max-width: none;
+  margin: 0;
+  padding: 64px var(--content-pad) 40px;
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: 64px;
@@ -684,9 +678,9 @@ footer::before {
 }
 .footer-col ul a:hover { color: var(--deep-ink); }
 .footer-legal {
-  max-width: var(--content);
-  margin: 0 auto;
-  padding: 0 var(--page-gutter) 24px;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--content-pad) 24px;
   font-size: 12px;
   font-weight: 300;
   line-height: 1.7;
@@ -705,9 +699,9 @@ footer::before {
   hyphens: none;
 }
 .footer-base {
-  max-width: var(--content);
-  margin: 0 auto;
-  padding: 16px var(--page-gutter) 24px;
+  max-width: none;
+  margin: 0;
+  padding: 16px var(--content-pad) 24px;
   border-top: 1px solid var(--rule);
   display: flex;
   align-items: center;
@@ -727,7 +721,7 @@ footer::before {
 
 /* ----- Mobile ----- */
 @media (max-width: 900px) {
-  nav { padding: 0 20px; }
+  nav { padding: 0 var(--page-gutter); }
   .nav-hamburger { display: flex; }
   .nav-links {
     display: none;
@@ -746,19 +740,15 @@ footer::before {
     overflow-y: auto;
   }
   .nav-links.mobile-open { display: flex; }
-  .home-hero,
-  .page-hero,
-  .home-programmes,
-  .compare-wrap { padding-left: 20px; padding-right: 20px; }
+  /* Horizontal padding stays on --content-pad so edges match desktop/tablet */
   .home-hero { padding-top: 32px; padding-bottom: 32px; }
   .home-hero h1 { max-width: none; font-size: clamp(34px, 10vw, 44px); }
   .programme-card h2, .programme-card h3, .programme-card .card-name { font-size: 26px; }
   .home-hero .lede { font-size: 16px; }
   .page-hero { padding-top: 40px; padding-bottom: 36px; }
   .page-title { max-width: none; }
-  .footer-inner { padding: 48px 20px 32px; grid-template-columns: 1fr; gap: 36px; }
+  .footer-inner { padding-top: 48px; padding-bottom: 32px; grid-template-columns: 1fr; gap: 36px; }
   .footer-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
-  .footer-legal, .footer-base { padding-left: 20px; padding-right: 20px; }
   .footer-base { flex-direction: column; gap: 6px; text-align: center; }
   .cta-row { flex-direction: column; align-items: stretch; }
   .cta-row a { width: 100%; text-align: center; flex: none; }
