@@ -27,7 +27,6 @@
 /app-education.html /programmes/ 301
 /insights /articles/ 301
 /insights/ /articles/ 301
-
 /mindsets/ /framework/types/ 301
 /types/ /framework/types/ 301
 /archetypes/ /framework/decision-making-styles/ 301
@@ -45,3 +44,5 @@
 /config/site-config.json/ /404.html 404
 /config /404.html 404
 /config/ /404.html 404
+/PREVIEW-ONLY.md /404.html 404
+/PREVIEW-ONLY /404.html 404
