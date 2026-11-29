@@ -7,8 +7,8 @@
 /archetypes.html /framework/decision-making-styles/ 301
 /theories /framework/seven-pillars/ 301
 /theories.html /framework/seven-pillars/ 301
-/modes /framework/contributions/ 301
-/modes.html /framework/contributions/ 301
+/modes /framework/operating-modes/ 301
+/modes.html /framework/operating-modes/ 301
 /validation /evidence-and-method/ 301
 /validation.html /evidence-and-method/ 301
 /applications /programmes/ 301
@@ -31,7 +31,10 @@
 /types/ /framework/types/ 301
 /archetypes/ /framework/decision-making-styles/ 301
 /theories/ /framework/seven-pillars/ 301
-/modes/ /framework/contributions/ 301
+/modes/ /framework/operating-modes/ 301
+/framework/contributions /framework/operating-modes/ 301
+/framework/contributions/ /framework/operating-modes/ 301
+/framework/contributions/index.html /framework/operating-modes/ 301
 /validation/ /evidence-and-method/ 301
 /applications/ /programmes/ 301
 /app-marketing/ /programmes/marketing/ 301
