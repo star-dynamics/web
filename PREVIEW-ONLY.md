@@ -9,7 +9,7 @@ This branch is a Phase 0 preview for the stardynamics.io revamp.
 
 The live site at stardynamics.io should stay on GitHub Pages until David approves a later go-live.
 
-New draft comparison pages (for STAR sign-off, then David) are at:
+New draft comparison pages are at:
 
 - `/compare/`
 - `/compare/myers-briggs/`
