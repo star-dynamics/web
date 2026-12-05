@@ -49,3 +49,11 @@
 /config/ /404.html 404
 /PREVIEW-ONLY.md /404.html 404
 /PREVIEW-ONLY /404.html 404
+/STAR_Presentation.html / 301
+/STAR_Presentation / 301
+/brand-guidelines.html / 301
+/brand-guidelines / 301
+/training/star-leadership /programmes/leadership/ 301
+/training/star-leadership/ /programmes/leadership/ 301
+/types-old.html /framework/types/ 301
+/types-old /framework/types/ 301
