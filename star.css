@@ -653,7 +653,7 @@ main {
   max-width: 640px;
 }
 
-/* FOOTER — see extended footer block below */
+/* FOOTER – see extended footer block below */
 
 /* REVEAL */
 .reveal {
@@ -780,7 +780,7 @@ main {
   /* Invisible bridge above the dropdown fills the gap between nav item and menu */
   margin-top: 0;
 }
-/* Invisible hover bridge — extends the hover area upward to cover the gap */
+/* Invisible hover bridge – extends the hover area upward to cover the gap */
 .dropdown::after {
   content: '';
   position: absolute;

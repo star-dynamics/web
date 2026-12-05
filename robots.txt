@@ -1,0 +1,3 @@
+# Preview only. Production should allow crawling and point Sitemap at https://stardynamics.io/sitemap.xml
+User-agent: *
+Disallow: /
