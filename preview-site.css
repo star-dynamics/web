@@ -391,13 +391,13 @@ main {
   border-top: 1px solid var(--hairline);
 }
 
-/* ----- Tables ----- */
+/* ----- Tables -----
+   Light comparison tables: one parchment header band, equal padding,
+   a calm label column, hairline rows. No white card. */
 .compare-table-wrap {
   overflow-x: auto;
-  margin: 32px 0 48px;
+  margin: 36px 0 48px;
   border: 0;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -405,33 +405,47 @@ main {
 .compare-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
   background: transparent;
   border: 0;
 }
 .compare-table th,
 .compare-table td {
+  border: 0;
   border-bottom: 1px solid var(--hairline);
-  padding: 14px 16px 14px 0;
+  padding: 16px 20px;
   text-align: left;
   vertical-align: top;
   font-weight: 300;
   hyphens: none;
+  background: transparent;
 }
-.compare-table tr:last-child td { border-bottom: 0; }
+.compare-table tbody tr:last-child td { border-bottom: 0; }
 .compare-table th {
   font-weight: 500;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
-  background: transparent;
-  padding-top: 4px;
-  padding-bottom: 12px;
+  background: var(--beige);
+  border-bottom: 1px solid rgba(156, 122, 50, 0.28);
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
-.compare-table td:first-child { font-weight: 500; color: var(--deep-ink); width: 18%; }
-.compare-table td { text-align: left; }
+.compare-table th:empty { color: transparent; }
+.compare-table th:first-child,
+.compare-table td:first-child { width: 26%; }
+.compare-table td:first-child {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--deep-ink);
+}
+.compare-table tbody tr:nth-child(even) td {
+  background: rgba(237, 232, 223, 0.55);
+}
 
 /* ----- Cards / grids ----- */
 .compare-hub-grid,
@@ -1152,9 +1166,65 @@ body, main, .page-hero, .home-hero { background-color: var(--ivory); }
 .also-range h2 { margin-top: 0; font-size: 28px; }
 .also-range h2::before { margin-bottom: 14px; }
 
-/* ----- Compare tables and FAQ headings sit on white ----- */
-.compare-table-wrap { background: #FFFFFF; border-radius: 6px; box-shadow: var(--soft-shadow); }
+/* Comparison tables stay on the page. Header and row tint are set with the table rules above. */
 .compare-wrap h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 24px; }
+
+/* Narrow screens: each row becomes a short stack, with the column name above the cell. */
+@media (max-width: 700px) {
+  .compare-table-wrap {
+    overflow: visible;
+    margin: 28px 0 40px;
+  }
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table td {
+    display: block;
+    width: auto;
+  }
+  .compare-table { table-layout: auto; }
+  .compare-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .compare-table tr {
+    padding: 6px 0 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .compare-table td,
+  .compare-table tbody tr:nth-child(even) td {
+    border: 0;
+    background: transparent;
+    padding: 12px 0 0;
+    width: auto;
+  }
+  .compare-table td:first-child {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.4;
+    padding-top: 16px;
+    color: var(--deep-ink);
+  }
+  .compare-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+}
 
 /* ----- Footer: beige band ----- */
 footer, body footer { background-color: var(--beige); border-top: 0; }
@@ -1305,4 +1375,129 @@ footer, body footer { background-color: var(--beige); border-top: 0; }
 }
 @media (min-width: 901px) and (max-width: 1100px) {
   .rich-copy .arch-grid-full { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Page aside: fills the space beside the narrow measure.
+   Appended so comparison-table rules elsewhere in this file stay untouched. */
+.compare-wrap.has-aside > h2 { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.page-aside { max-width: 280px; }
+nav.page-toc {
+  position: static;
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+nav.page-toc::after { display: none; }
+.page-aside-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.compare-wrap .page-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.compare-wrap .page-toc a {
+  display: block;
+  padding: 7px 0 7px 12px;
+  border-left: 1px solid rgba(26, 24, 20, 0.12);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: rgba(26, 24, 20, 0.62);
+  text-decoration: none;
+}
+.compare-wrap .page-toc a:hover { color: var(--deep-ink); }
+.compare-wrap .page-toc a.is-current {
+  color: var(--deep-ink);
+  border-left-color: var(--gold);
+}
+.page-aside-card {
+  margin-top: 28px;
+  padding: 16px 16px 14px;
+  background: rgba(237, 232, 223, 0.78);
+  border: 1px solid var(--hairline);
+}
+.page-toc + .page-aside-card { margin-top: 28px; }
+.page-toc[hidden] + .page-aside-card { margin-top: 0; }
+.page-aside-card .page-aside-label { margin-bottom: 4px; }
+.compare-wrap .page-aside-points li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.45;
+  text-align: left;
+  hyphens: none;
+  color: rgba(26, 24, 20, 0.78);
+}
+.compare-wrap .page-aside-points li:last-child { border-bottom: 0; padding-bottom: 4px; }
+.page-aside .cta-row { margin: 14px 0 0; }
+.page-aside .cta-row a.primary {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 12px 14px;
+}
+
+.page-main > h2,
+.compare-wrap.has-aside > h2 { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.page-main > p,
+.page-main > ul,
+.page-main > ol,
+.page-main > .pull-quote { max-width: var(--measure); }
+
+@media (min-width: 1024px) {
+  .page-with-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 230px);
+    column-gap: 24px;
+    align-items: start;
+    margin-bottom: 8px;
+  }
+  .page-main { min-width: 0; }
+  .page-with-aside > .page-aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    align-self: start;
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+  }
+}
+@media (min-width: 1280px) {
+  .page-with-aside {
+    grid-template-columns: minmax(0, var(--measure)) minmax(220px, 260px);
+    column-gap: clamp(28px, 3vw, 56px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .compare-wrap.has-aside { display: block; }
+  .page-with-aside { display: flex; flex-direction: column; }
+  .page-main { display: contents; }
+  nav.page-toc { display: none; }
+  .page-with-aside ~ .page-with-aside .page-aside { display: none; }
+  .page-main > p:first-of-type { order: 1; }
+  .page-aside {
+    order: 2;
+    max-width: var(--measure);
+    width: 100%;
+    margin: 8px 0 28px;
+  }
+  .page-main > *:not(p:first-of-type) { order: 3; }
+  .page-aside-card { margin-top: 0; }
 }
