@@ -1490,6 +1490,7 @@ nav.page-toc::after { display: none; }
   .page-with-aside { display: flex; flex-direction: column; }
   .page-main { display: contents; }
   nav.page-toc { display: none; }
+  .page-with-aside ~ .page-with-aside .page-aside { display: none; }
   .page-main > p:first-of-type { order: 1; }
   .page-aside {
     order: 2;
