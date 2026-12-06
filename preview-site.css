@@ -1306,3 +1306,119 @@ footer, body footer { background-color: var(--beige); border-top: 0; }
 @media (min-width: 901px) and (max-width: 1100px) {
   .rich-copy .arch-grid-full { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Page aside: fills the space beside the narrow measure.
+   Appended so comparison-table rules elsewhere in this file stay untouched. */
+.compare-wrap.has-aside > h2 { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.page-aside { max-width: 280px; }
+nav.page-toc {
+  position: static;
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+nav.page-toc::after { display: none; }
+.page-aside-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.compare-wrap .page-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.compare-wrap .page-toc a {
+  display: block;
+  padding: 7px 0 7px 12px;
+  border-left: 1px solid rgba(26, 24, 20, 0.12);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: rgba(26, 24, 20, 0.62);
+  text-decoration: none;
+}
+.compare-wrap .page-toc a:hover { color: var(--deep-ink); }
+.compare-wrap .page-toc a.is-current {
+  color: var(--deep-ink);
+  border-left-color: var(--gold);
+}
+.page-aside-card {
+  margin-top: 28px;
+  padding: 16px 16px 14px;
+  background: rgba(237, 232, 223, 0.78);
+  border: 1px solid var(--hairline);
+}
+.page-toc + .page-aside-card { margin-top: 28px; }
+.page-toc[hidden] + .page-aside-card { margin-top: 0; }
+.page-aside-card .page-aside-label { margin-bottom: 4px; }
+.compare-wrap .page-aside-points li {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.45;
+  text-align: left;
+  hyphens: none;
+  color: rgba(26, 24, 20, 0.78);
+}
+.compare-wrap .page-aside-points li:last-child { border-bottom: 0; padding-bottom: 4px; }
+.page-aside .cta-row { margin: 14px 0 0; }
+.page-aside .cta-row a.primary {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 12px 14px;
+}
+
+@media (min-width: 1024px) {
+  .compare-wrap.has-aside {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(220px, 1fr);
+    column-gap: clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+  .compare-wrap.has-aside > :not(.page-aside) { grid-column: 1; }
+  .compare-wrap.has-aside > .page-aside {
+    grid-column: 2;
+    justify-self: start;
+    width: min(280px, 100%);
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    align-self: start;
+  }
+  .compare-wrap.has-aside > .compare-table-wrap,
+  .compare-wrap.has-aside > .programme-grid,
+  .compare-wrap.has-aside > .compare-hub-grid,
+  .compare-wrap.has-aside > .also-range {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .compare-wrap.has-aside {
+    display: flex;
+    flex-direction: column;
+  }
+  nav.page-toc { display: none; }
+  .compare-wrap.has-aside > p:first-of-type { order: 1; }
+  .compare-wrap.has-aside > .page-aside {
+    order: 2;
+    max-width: var(--measure);
+    margin: 8px 0 28px;
+  }
+  .compare-wrap.has-aside > *:not(.page-aside) { order: 3; }
+  .page-aside-card { margin-top: 0; }
+}
