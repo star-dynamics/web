@@ -1453,42 +1453,50 @@ nav.page-toc::after { display: none; }
   padding: 12px 14px;
 }
 
+.page-main > h2,
+.compare-wrap.has-aside > h2 { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.page-main > p,
+.page-main > ul,
+.page-main > ol,
+.page-main > .pull-quote { max-width: var(--measure); }
+
 @media (min-width: 1024px) {
-  .compare-wrap.has-aside {
+  .page-with-aside {
     display: grid;
-    grid-template-columns: minmax(0, var(--measure)) minmax(220px, 1fr);
-    column-gap: clamp(32px, 4vw, 72px);
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 230px);
+    column-gap: 24px;
     align-items: start;
+    margin-bottom: 8px;
   }
-  .compare-wrap.has-aside > :not(.page-aside) { grid-column: 1; }
-  .compare-wrap.has-aside > .page-aside {
-    grid-column: 2;
-    justify-self: start;
-    width: min(280px, 100%);
+  .page-main { min-width: 0; }
+  .page-with-aside > .page-aside {
     position: sticky;
     top: calc(var(--nav-h) + 24px);
     align-self: start;
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
   }
-  .compare-wrap.has-aside > .compare-table-wrap,
-  .compare-wrap.has-aside > .programme-grid,
-  .compare-wrap.has-aside > .compare-hub-grid,
-  .compare-wrap.has-aside > .also-range {
-    grid-column: 1 / -1;
+}
+@media (min-width: 1280px) {
+  .page-with-aside {
+    grid-template-columns: minmax(0, var(--measure)) minmax(220px, 260px);
+    column-gap: clamp(28px, 3vw, 56px);
   }
 }
 
 @media (max-width: 1023px) {
-  .compare-wrap.has-aside {
-    display: flex;
-    flex-direction: column;
-  }
+  .compare-wrap.has-aside { display: block; }
+  .page-with-aside { display: flex; flex-direction: column; }
+  .page-main { display: contents; }
   nav.page-toc { display: none; }
-  .compare-wrap.has-aside > p:first-of-type { order: 1; }
-  .compare-wrap.has-aside > .page-aside {
+  .page-main > p:first-of-type { order: 1; }
+  .page-aside {
     order: 2;
     max-width: var(--measure);
+    width: 100%;
     margin: 8px 0 28px;
   }
-  .compare-wrap.has-aside > *:not(.page-aside) { order: 3; }
+  .page-main > *:not(p:first-of-type) { order: 3; }
   .page-aside-card { margin-top: 0; }
 }

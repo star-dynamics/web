@@ -5,8 +5,25 @@
   var list = article.querySelector(".page-toc-list");
   if (!aside || !list) return;
 
-  var headings = Array.prototype.filter.call(article.children, function (el) {
-    return el.tagName === "H2";
+  var stop = ".compare-table-wrap, .programme-grid, .compare-hub-grid, .also-range, .cta-row";
+  if (!aside.parentElement.classList.contains("page-with-aside")) {
+    var wrap = document.createElement("div");
+    wrap.className = "page-with-aside";
+    var main = document.createElement("div");
+    main.className = "page-main";
+    article.insertBefore(wrap, aside);
+    wrap.appendChild(main);
+    wrap.appendChild(aside);
+    var el = wrap.nextElementSibling;
+    while (el && !el.matches(stop)) {
+      var next = el.nextElementSibling;
+      main.appendChild(el);
+      el = next;
+    }
+  }
+
+  var headings = Array.prototype.filter.call(article.querySelectorAll("h2"), function (heading) {
+    return !heading.closest(".also-range") && !heading.closest(".compare-hub-card") && !heading.closest(".page-aside");
   });
 
   function slug(text) {
@@ -32,19 +49,9 @@
   if (!headings.length) {
     var nav = aside.querySelector(".page-toc");
     if (nav) nav.hidden = true;
+    return;
   }
 
-  var wide = article.querySelector(".compare-table-wrap, .programme-grid, .compare-hub-grid, .also-range");
-  var span = 0;
-  var el = aside.nextElementSibling;
-  while (el && el !== wide) {
-    span += 1;
-    el = el.nextElementSibling;
-  }
-  if (span < 1) span = 1;
-  aside.style.gridRow = "1 / span " + span;
-
-  if (!headings.length) return;
   var links = list.querySelectorAll("a");
 
   function mark() {
