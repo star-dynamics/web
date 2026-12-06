@@ -1152,8 +1152,22 @@ body, main, .page-hero, .home-hero { background-color: var(--ivory); }
 .also-range h2 { margin-top: 0; font-size: 28px; }
 .also-range h2::before { margin-bottom: 14px; }
 
-/* ----- Compare tables and FAQ headings sit on white ----- */
-.compare-table-wrap { background: #FFFFFF; border-radius: 6px; box-shadow: var(--soft-shadow); }
+/* Compare tables sit on the warm page: parchment tints and hairlines, not a white card. */
+.compare-table-wrap {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.compare-table,
+.compare-table td {
+  background: transparent;
+}
+.compare-table th {
+  background: var(--beige);
+}
+.compare-table tbody tr:nth-child(even) td {
+  background: var(--beige-tint);
+}
 .compare-wrap h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 24px; }
 
 /* ----- Footer: beige band ----- */
