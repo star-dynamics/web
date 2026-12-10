@@ -2,8 +2,27 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The STAR Framework® for L&amp;D Teams</title>
@@ -12,6 +31,14 @@
 <meta property="og:description" content="The STAR Framework® draws on seven established psychological theories to give L&amp;D teams a shared language for how people decide, communicate and work.">
 <meta name="twitter:title" content="The STAR Framework® for L&amp;D Teams">
 <meta name="description" content="The STAR Framework® draws on seven established psychological theories to give L&amp;D teams a shared language for how people decide, communicate and work.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="The STAR Framework® draws on seven established psychological theories to give L&amp;D teams a shared language for how people decide, communicate and work.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/framework/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
@@ -25,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -36,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -52,10 +86,30 @@
       "@type": "WebPage",
       "@id": "https://stardynamics.io/framework/",
       "url": "https://stardynamics.io/framework/",
+      "name": "The STAR Framework® for L&D Teams",
+      "description": "The STAR Framework® draws on seven established psychological theories to give L&D teams a shared language for how people decide, communicate and work.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
       "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stardynamics.io/framework/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stardynamics.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The Framework",
+          "item": "https://stardynamics.io/framework/"
+        }
+      ]
     }
   ]
 }
@@ -64,7 +118,7 @@
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li class="has-dropdown">
@@ -100,7 +154,7 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -126,9 +180,9 @@
 <li><a href="/framework/communications-method/">The communications method</a></li>
 <li><a href="/framework/story/">STORY, a briefing structure</a></li>
 </ul>
-<p>The assessment and the report are free at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">starassess.com</a>.</p>
+<p>The assessment and the report are free at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">starassess.com</a>.</p>
 <div class="cta-row">
-  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
   <a href="mailto:david@stardynamics.io">Email us about a programme</a>
 </div>
 

@@ -2,16 +2,43 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STAR Dynamics™: Training for UK L&amp;D Teams</title>
 <meta property="og:title" content="STAR Dynamics™: Training for UK L&amp;D Teams">
 <meta property="og:url" content="https://stardynamics.io/">
-<meta property="og:description" content="Six role-based programmes for UK L&amp;D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.">
+<meta property="og:description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
 <meta name="twitter:title" content="STAR Dynamics™: Training for UK L&amp;D Teams">
-<meta name="description" content="Six role-based programmes for UK L&amp;D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.">
+<meta name="description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
@@ -25,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -36,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -52,6 +86,8 @@
       "@type": "WebPage",
       "@id": "https://stardynamics.io/",
       "url": "https://stardynamics.io/",
+      "name": "STAR Dynamics™: Training for UK L&D Teams",
+      "description": "STAR Dynamics™ is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
@@ -64,7 +100,7 @@
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/" class="active">Home</a></li>
     <li class="has-dropdown">
@@ -100,51 +136,53 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 </div>
 <header class="home-hero">
   <h1>Behavioural science <em class="accent">training for L&amp;D teams</em></h1>
+  <p class="lede">STAR Dynamics™ is behavioural science training for UK learning and development teams, founded by <a href="/about/david-chadderton/">David Chadderton</a>.</p>
   <p class="lede">Six role-based programmes – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – built on the STAR Framework® and taught on your own live work.</p>
   <p class="hero-status">Marketing and Communications are open now. Customer Service, Teams, Leadership and Coaching are coming soon. <a href="/programmes/ai/">STAR Dynamics™ for AI</a> is a practical guide on this site.</p>
   <div class="cta-row">
-  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
   <a href="mailto:david@stardynamics.io">Email us about a programme</a>
 </div>
 </header>
+<main>
 <section class="home-programmes">
-  <h2>The programme range</h2>
+  <h2 id="the-programme-range">The programme range</h2>
   <p class="sub">Six role-based programmes that L&amp;D teams commission, and a practical guide to using the Framework with AI assistants.</p>
   <div class="programme-grid">
 <a class="programme-card" href="/programmes/marketing/" data-status="open">
   <div class="status">Open – email us</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Marketing</span></h2>
+  <h2 id="star-dynamics-for-marketing"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Marketing</span></h2>
   <p>Marketers, brand, content and customer-experience teams</p>
 </a><a class="programme-card" href="/programmes/customer-service/" data-status="interest">
   <div class="status">Coming soon</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Customer Service</span></h2>
+  <h2 id="star-dynamics-for-customer-service"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Customer Service</span></h2>
   <p>Frontline service staff and service leaders</p>
 </a><a class="programme-card" href="/programmes/communications/" data-status="open">
   <div class="status">Open – email us</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Communications</span></h2>
+  <h2 id="star-dynamics-for-communications"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Communications</span></h2>
   <p>Communicators and anyone who writes for others</p>
 </a><a class="programme-card" href="/programmes/teams/" data-status="interest">
   <div class="status">Coming soon</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Teams</span></h2>
+  <h2 id="star-dynamics-for-teams"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Teams</span></h2>
   <p>Team leaders and cross-functional groups</p>
 </a><a class="programme-card" href="/programmes/leadership/" data-status="interest">
   <div class="status">Coming soon</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Leadership</span></h2>
+  <h2 id="star-dynamics-for-leadership"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Leadership</span></h2>
   <p>Senior leaders and leadership teams</p>
 </a><a class="programme-card" href="/programmes/coaching/" data-status="interest">
   <div class="status">Coming soon</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Coaching</span></h2>
+  <h2 id="star-dynamics-for-coaching"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">Coaching</span></h2>
   <p>Coaches, mentors and managers who coach</p>
 </a><a class="programme-card" href="/programmes/ai/">
   <div class="status">On this site</div>
-  <h2><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">AI</span></h2>
+  <h2 id="star-dynamics-for-ai"><span class="card-prefix">STAR Dynamics™ for</span> <span class="card-name">AI</span></h2>
   <p>Teams using AI assistants</p>
 </a>
   </div>
@@ -153,16 +191,17 @@
     <div class="home-foundations">
     <div class="numeral-grid"><div class="numeral"><span class="numeral-n">7</span><span class="numeral-cap">pillars drawing on established psychological research</span></div><div class="numeral"><span class="numeral-n">4</span><span class="numeral-cap">types: Socialiser, Thinker, Adventurer and Realist</span></div><div class="numeral"><span class="numeral-n">12</span><span class="numeral-cap">decision-making styles, each a fixed pairing of a primary and a secondary type</span></div></div>
     <div class="section-label">The foundations</div>
-    <h2 class="section-title">Seven pillars.<br><em>One framework.</em></h2>
-    <p class="section-body">Each pillar draws on established psychological theory or research. The STAR Framework brings them together as layers, so that motivation, broad traits, thinking, direction, group identity, bias and emotion are seen together rather than one at a time. They are complementary perspectives, not seven steps, and no pillar maps one-to-one onto a type.</p>
+    <h2 id="seven-pillars-one-framework" class="section-title">Seven pillars.<br><em>One framework.</em></h2>
+    <p class="section-body">Each pillar draws on established psychological theory or research. The STAR Framework® brings them together as layers, so that motivation, broad traits, thinking, direction, group identity, bias and emotion are seen together rather than one at a time. They are complementary perspectives, not seven steps, and no pillar maps one-to-one onto a type.</p>
     <ul class="pillar-tiles"><li class="pillar-tile"><span class="pillar-abbr">SDT</span><span class="pillar-name">Self-Determination Theory</span><span class="pillar-line">the needs for autonomy, competence and relatedness.</span></li><li class="pillar-tile"><span class="pillar-abbr">OCEAN</span><span class="pillar-name">The Big Five</span><span class="pillar-line">a widely used model of broad dimensions of how people differ.</span></li><li class="pillar-tile"><span class="pillar-abbr">DPT</span><span class="pillar-name">Dual Process Theory</span><span class="pillar-line">the interplay of fast, intuitive thinking and slower, deliberate thinking.</span></li><li class="pillar-tile"><span class="pillar-abbr">RFT</span><span class="pillar-name">Regulatory Focus Theory</span><span class="pillar-line">the difference between moving towards gains and guarding against losses.</span></li><li class="pillar-tile"><span class="pillar-abbr">SIT</span><span class="pillar-name">Social Identity Theory</span><span class="pillar-line">how group belonging shapes attitudes and behaviour.</span></li><li class="pillar-tile"><span class="pillar-abbr">Bias</span><span class="pillar-name">Cognitive Bias Theory (research on cognitive biases)</span><span class="pillar-line">the systematic shortcuts that influence judgement.</span></li><li class="pillar-tile"><span class="pillar-abbr">AToE</span><span class="pillar-name">Appraisal Theory of Emotion</span><span class="pillar-line">how people interpret events and what they feel is at stake.</span></li></ul>
     <div class="cta-row"><a href="/framework/seven-pillars/">Explore the seven pillars →</a></div>
   </div>
-  <p class="home-coda">The STAR assessment and report are free, and taken at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">starassess.com</a>.</p>
+  <p class="home-coda">The STAR assessment and report are free, and taken at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">starassess.com</a>.</p>
   <p class="home-coda home-coda-meta stat-item"><span class="stat-number">63</span> completed assessments, as at 28 November 2026.</p>
   <p class="home-coda home-coda-links"><a href="/learning-and-development/">How L&amp;D teams use it</a> · <a href="/compare/">How it sits alongside Myers-Briggs, Insights Discovery and DISC</a></p>
   </div>
 </section>
+</main>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">

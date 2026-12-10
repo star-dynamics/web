@@ -2,8 +2,27 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Team Development Training for L&amp;D Teams</title>
@@ -12,6 +31,14 @@
 <meta property="og:description" content="STAR Dynamics™ for Teams: a role-based programme for team leaders and cross-functional groups, for L&amp;D teams. Email to register interest.">
 <meta name="twitter:title" content="Team Development Training for L&amp;D Teams">
 <meta name="description" content="STAR Dynamics™ for Teams: a role-based programme for team leaders and cross-functional groups, for L&amp;D teams. Email to register interest.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="STAR Dynamics™ for Teams: a role-based programme for team leaders and cross-functional groups, for L&amp;D teams. Email to register interest.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/programmes/teams/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
@@ -25,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -36,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -52,10 +86,36 @@
       "@type": "WebPage",
       "@id": "https://stardynamics.io/programmes/teams/",
       "url": "https://stardynamics.io/programmes/teams/",
+      "name": "Team Development Training for L&D Teams",
+      "description": "STAR Dynamics™ for Teams: a role-based programme for team leaders and cross-functional groups, for L&D teams. Email to register interest.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
       "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stardynamics.io/programmes/teams/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stardynamics.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Programmes",
+          "item": "https://stardynamics.io/programmes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "STAR Dynamics™ for Teams",
+          "item": "https://stardynamics.io/programmes/teams/"
+        }
+      ]
     }
   ]
 }
@@ -64,7 +124,7 @@
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li class="has-dropdown">
@@ -100,7 +160,7 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -117,7 +177,12 @@
 <aside class="page-aside">
   <nav class="page-toc" aria-label="On this page">
     <p class="page-aside-label">On this page</p>
-    <ul class="page-toc-list"></ul>
+    <ul class="page-toc-list">
+      <li><a href="#the-problem-it-addresses">The problem it addresses</a></li>
+      <li><a href="#what-the-programme-will-cover">What the programme will cover</a></li>
+      <li><a href="#format">Format</a></li>
+      <li><a href="#after-the-programme">After the programme</a></li>
+    </ul>
   </nav>
   <div class="page-aside-card">
     <ul class="page-aside-points">
@@ -126,27 +191,27 @@
       <li>Coming soon. Email us to register interest</li>
     </ul>
     <div class="cta-row">
-      <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+      <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
     </div>
   </div>
 </aside>
 
 <p>This programme is for team leaders and teams, including cross-functional groups. L&amp;D teams commission it when a team needs a neutral language for how its members decide and what each person contributes.</p>
-<h2>The problem it addresses</h2>
+<h2 id="the-problem-it-addresses">The problem it addresses</h2>
 <p>Teams often lack a neutral way to talk about how their members make decisions and what each contributes. Differences are then experienced as friction and not as complementary strengths. Decision-making styles give the team a language for how someone may decide in a given situation. They are a shared language for the work, never a ranking.</p>
-<h2>What the programme will cover</h2>
+<h2 id="what-the-programme-will-cover">What the programme will cover</h2>
 <p>A shared language for how members decide and contribute. In team work that language includes the four <a href="/framework/operating-modes/">operating modes</a> – Driver, Custodian, Translator and Aligner – which describe the kind of contribution a person tends to bring. Each <a href="/framework/decision-making-styles/">decision-making style</a> has one fixed mode. The modes are complementary, not ranked, and they are not job roles. Participants who choose to share their results learn about their own style and contribution, and the team discusses how its work runs: whether it moves from decision to action, whether quality is looked after, whether subgroups connect and whether understanding is shared.</p>
-<h2>Format</h2>
-<p>Voluntary assessments first, taken free at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">starassess.com</a>, then a team session using shared results by consent, then a review after an agreed interval. The result is the participant’s to share. Only starassess.com may determine or explain an individual’s style.</p>
+<h2 id="format">Format</h2>
+<p>Voluntary assessments first, taken free at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">starassess.com</a>, then a team session using shared results by consent, then a review after an agreed interval. The result is the participant’s to share. Only starassess.com may determine or explain an individual’s style.</p>
 <p>Programmes share a common structure: an introductory session or talk (about half a day), a core programme (one to two days, or several shorter sessions) working on the client’s own material, and a follow-up review after an agreed interval. They run in person or online, as open sessions or in-house for a single client. Final formats and lengths will be confirmed for each programme.</p>
-<h2>After the programme</h2>
+<h2 id="after-the-programme">After the programme</h2>
 <p>The team leaves with a shared language for how members decide and for the contribution of each fixed operating mode, used only where results have been shared by consent. The follow-up review, after an agreed interval, returns to how the work runs.</p>
 <p class="pull-quote">This programme is coming soon. Email us to register interest.</p>
 <div class="cta-row">
-  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
   <a href="mailto:david@stardynamics.io">Email us about a programme</a>
 </div>
-<div class="also-range"><h2>Also in the range</h2><p><a href="/programmes/marketing/">STAR Dynamics™ for Marketing</a> · <a href="/programmes/customer-service/">STAR Dynamics™ for Customer Service</a> · <a href="/programmes/communications/">STAR Dynamics™ for Communications</a> · <a href="/programmes/leadership/">STAR Dynamics™ for Leadership</a> · <a href="/programmes/coaching/">STAR Dynamics™ for Coaching</a> · <a href="/programmes/ai/">STAR Dynamics™ for AI</a></p><p><a href="/programmes/">All programmes</a> · <a href="/compare/">Compare with other tools</a> · <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a></p></div>
+<div class="also-range"><h2 id="also-in-the-range">Also in the range</h2><p><a href="/programmes/marketing/">STAR Dynamics™ for Marketing</a> · <a href="/programmes/customer-service/">STAR Dynamics™ for Customer Service</a> · <a href="/programmes/communications/">STAR Dynamics™ for Communications</a> · <a href="/programmes/leadership/">STAR Dynamics™ for Leadership</a> · <a href="/programmes/coaching/">STAR Dynamics™ for Coaching</a> · <a href="/programmes/ai/">STAR Dynamics™ for AI</a></p><p><a href="/programmes/">All programmes</a> · <a href="/compare/">Compare with other tools</a> · <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a></p></div>
 
   </article>
 </main>

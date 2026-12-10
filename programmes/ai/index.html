@@ -2,16 +2,43 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STAR Dynamics™ for AI</title>
-<meta property="og:title" content="STAR Dynamics™ for AI">
+<title>STAR Dynamics™ for AI: Prompts, Content and Review</title>
+<meta property="og:title" content="STAR Dynamics™ for AI: Prompts, Content and Review">
 <meta property="og:url" content="https://stardynamics.io/programmes/ai/">
 <meta property="og:description" content="Bring the four types and decision-making styles into prompts, content, personas, research and review, so AI-assisted work covers how people decide.">
-<meta name="twitter:title" content="STAR Dynamics™ for AI">
+<meta name="twitter:title" content="STAR Dynamics™ for AI: Prompts, Content and Review">
 <meta name="description" content="Bring the four types and decision-making styles into prompts, content, personas, research and review, so AI-assisted work covers how people decide.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Bring the four types and decision-making styles into prompts, content, personas, research and review, so AI-assisted work covers how people decide.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/programmes/ai/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
@@ -25,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -36,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -52,10 +86,36 @@
       "@type": "WebPage",
       "@id": "https://stardynamics.io/programmes/ai/",
       "url": "https://stardynamics.io/programmes/ai/",
+      "name": "STAR Dynamics™ for AI: Prompts, Content and Review",
+      "description": "Bring the four types and decision-making styles into prompts, content, personas, research and review, so AI-assisted work covers how people decide.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
       "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stardynamics.io/programmes/ai/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stardynamics.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Programmes",
+          "item": "https://stardynamics.io/programmes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "STAR Dynamics™ for AI",
+          "item": "https://stardynamics.io/programmes/ai/"
+        }
+      ]
     }
   ]
 }
@@ -64,7 +124,7 @@
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li class="has-dropdown">
@@ -100,7 +160,7 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -117,7 +177,12 @@
 <aside class="page-aside">
   <nav class="page-toc" aria-label="On this page">
     <p class="page-aside-label">On this page</p>
-    <ul class="page-toc-list"></ul>
+    <ul class="page-toc-list">
+      <li><a href="#the-problem-it-addresses">The problem it addresses</a></li>
+      <li><a href="#what-to-bring-into-the-work">What to bring into the work</a></li>
+      <li><a href="#how-to-use-it">How to use it</a></li>
+      <li><a href="#a-person-s-own-result">A person’s own result</a></li>
+    </ul>
   </nav>
   <div class="page-aside-card">
     <ul class="page-aside-points">
@@ -126,26 +191,26 @@
       <li>The assessment and the report are free</li>
     </ul>
     <div class="cta-row">
-      <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+      <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
     </div>
   </div>
 </aside>
 
 <p>This page is for L&amp;D teams, and for anyone who uses an AI assistant or agent to draft, research or review. It sits with <a href="/programmes/communications/">STAR Dynamics™ for Communications</a>, which is for people who write reports, briefings, change messages or AI-assisted copy. The author still plans the message and checks it.</p>
-<h2>The problem it addresses</h2>
+<h2 id="the-problem-it-addresses">The problem it addresses</h2>
 <p>An assistant writes in the style of its prompt. A prompt written from the author’s own preferences can miss readers who weigh evidence, possibilities, relationships and stability differently. The same gap shows up in content, in a persona, and in a draft that is passed on without a review.</p>
-<h2>What to bring into the work</h2>
+<h2 id="what-to-bring-into-the-work">What to bring into the work</h2>
 <p>The <a href="/framework/types/">four types</a> in the STAR Framework® – Socialiser, Thinker, Adventurer and Realist – are lenses for what matters most when a person decides and acts. The <a href="/framework/communications-method/">communications method</a> plans a message across four elements: Data (for the Thinker lens), Opportunity (Adventurer), Togetherness (Socialiser) and Stabilise (Realist). Four sequences – Inform, Move, Act and Dream – organise them according to the purpose of the message. The twelve <a href="/framework/decision-making-styles/">decision-making styles</a> are ordered pairs of a primary and a secondary type, describing how someone may decide in a given situation. They are a shared language for the work, never a ranking. <a href="/framework/story/">STORY</a> – Situation, Trends, Observations, Relevance and Why it matters – sits with the method as a structure for briefings and updates.</p>
-<h2>How to use it</h2>
+<h2 id="how-to-use-it">How to use it</h2>
 <p>In a prompt, ask the assistant to cover all four elements and to choose a sequence that suits the purpose. For content, plan the piece across those elements, and ask for a short four-line version of the longer message. A persona for a campaign can carry one type, or one decision-making style, as a lens beside the demographics, which is the distinction <a href="/programmes/marketing/">STAR Dynamics™ for Marketing</a> draws. When an assistant gathers or summarises material, and when a person reviews a draft, check the output for the author’s own bias and test it against the audience’s evidence and needs. The same checks apply when a draft began as AI-assisted copy.</p>
-<h2>A person’s own result</h2>
-<p>The assessment and the report are free, and they are taken only at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">starassess.com</a>. Taking the assessment is voluntary, and the result is the participant’s to share. Only starassess.com may determine or explain an individual’s style. Give the assistant the lenses to write and review against. A real person’s style stays with their own report.</p>
+<h2 id="a-person-s-own-result">A person’s own result</h2>
+<p>The assessment and the report are free, and they are taken only at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">starassess.com</a>. Taking the assessment is voluntary, and the result is the participant’s to share. Only starassess.com may determine or explain an individual’s style. Give the assistant the lenses to write and review against. A real person’s style stays with their own report.</p>
 <p class="pull-quote">The guide is on this page. Email us to talk about using it with a team.</p>
 <div class="cta-row">
-  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
   <a href="mailto:david@stardynamics.io">Email us about a programme</a>
 </div>
-<div class="also-range"><h2>Also in the range</h2><p><a href="/programmes/marketing/">STAR Dynamics™ for Marketing</a> · <a href="/programmes/customer-service/">STAR Dynamics™ for Customer Service</a> · <a href="/programmes/communications/">STAR Dynamics™ for Communications</a> · <a href="/programmes/teams/">STAR Dynamics™ for Teams</a> · <a href="/programmes/leadership/">STAR Dynamics™ for Leadership</a> · <a href="/programmes/coaching/">STAR Dynamics™ for Coaching</a></p><p><a href="/programmes/">All programmes</a> · <a href="/compare/">Compare with other tools</a> · <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a></p></div>
+<div class="also-range"><h2 id="also-in-the-range">Also in the range</h2><p><a href="/programmes/marketing/">STAR Dynamics™ for Marketing</a> · <a href="/programmes/customer-service/">STAR Dynamics™ for Customer Service</a> · <a href="/programmes/communications/">STAR Dynamics™ for Communications</a> · <a href="/programmes/teams/">STAR Dynamics™ for Teams</a> · <a href="/programmes/leadership/">STAR Dynamics™ for Leadership</a> · <a href="/programmes/coaching/">STAR Dynamics™ for Coaching</a></p><p><a href="/programmes/">All programmes</a> · <a href="/compare/">Compare with other tools</a> · <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a></p></div>
 
 </article>
 </main>

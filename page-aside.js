@@ -16,6 +16,11 @@
     return base || "section";
   }
 
+  var seen = {};
+  Array.prototype.forEach.call(list.querySelectorAll("a[href^='#']"), function (link) {
+    seen[link.getAttribute("href")] = true;
+  });
+
   headings.forEach(function (heading) {
     if (!heading.id) {
       var id = slug(heading.textContent);
@@ -23,8 +28,11 @@
       while (document.getElementById(id)) id = slug(heading.textContent) + "-" + n++;
       heading.id = id;
     }
+    var href = "#" + heading.id;
+    if (seen[href]) return;
+    seen[href] = true;
     var link = document.createElement("a");
-    link.href = "#" + heading.id;
+    link.href = href;
     link.textContent = heading.textContent.replace(/\s+/g, " ").trim();
     var item = document.createElement("li");
     item.appendChild(link);

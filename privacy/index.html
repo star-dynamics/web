@@ -2,8 +2,27 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy and cookies | STAR Dynamics™</title>
@@ -12,17 +31,94 @@
 <meta property="og:description" content="How STAR Dynamics Consulting Ltd uses personal information when you visit stardynamics.io or email us.">
 <meta name="twitter:title" content="Privacy and cookies | STAR Dynamics™">
 <meta name="description" content="How STAR Dynamics Consulting Ltd uses personal information when you visit stardynamics.io or email us.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="How STAR Dynamics Consulting Ltd uses personal information when you visit stardynamics.io or email us.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/privacy/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
 <link rel="stylesheet" href="/preview-site.css">
 <link rel="stylesheet" href="/consent.css">
 <script src="/consent.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stardynamics.io/#organization",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
+      "alternateName": "STAR Dynamics",
+      "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
+      "email": "david@stardynamics.io",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "71-75 Shelton Street, Covent Garden",
+        "addressLocality": "London",
+        "postalCode": "WC2H 9JQ",
+        "addressCountry": "GB"
+      },
+      "sameAs": [
+        "https://starassess.com/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stardynamics.io/#website",
+      "name": "STAR Dynamics",
+      "url": "https://stardynamics.io/",
+      "publisher": {
+        "@id": "https://stardynamics.io/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stardynamics.io/privacy/",
+      "url": "https://stardynamics.io/privacy/",
+      "name": "Privacy and cookies | STAR Dynamics™",
+      "description": "How STAR Dynamics Consulting Ltd uses personal information when you visit stardynamics.io or email us.",
+      "isPartOf": {
+        "@id": "https://stardynamics.io/#website"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stardynamics.io/privacy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stardynamics.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy and cookies",
+          "item": "https://stardynamics.io/privacy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li class="has-dropdown">
@@ -58,7 +154,7 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -74,32 +170,32 @@
 
 <p>Last updated: 5 December 2026</p>
 <p>This notice explains how STAR Dynamics Consulting Ltd uses personal information when you visit stardynamics.io or email us.</p>
-<h2>Who we are</h2>
+<h2 id="who-we-are">Who we are</h2>
 <p>STAR Dynamics Consulting Ltd is the controller of your personal information. We are a company registered in England and Wales (company number 17133482). Our registered office is at 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ.</p>
 <p>If you have a question about this notice or your information, email <a href="mailto:privacy@stardynamics.io">privacy@stardynamics.io</a>.</p>
-<h2>What we collect and why</h2>
+<h2 id="what-we-collect-and-why">What we collect and why</h2>
 <p><strong>When you browse the site.</strong> Our website host, Cloudflare, processes technical information such as your IP address, browser type and the pages you request. It does this so the site can be delivered and protected against attacks and abuse. We rely on our legitimate interests in running a secure website. Cloudflare keeps this information only for a short time.</p>
 <p><strong>Analytics, only if you agree.</strong> If you click Accept on our cookie banner, we use Google Analytics 4 to understand how people use the site. This covers which pages are visited, how visitors arrived, roughly where they are (country or city level) and what type of device they use. We use this to improve the site. Our lawful basis is your consent. If you click Reject, or make no choice, Google Analytics does not set cookies. We have turned off Google signals and advertising data sharing, so this information is not used for advertising. Analytics data is kept for 2 months.</p>
 <p><strong>When you email us.</strong> If you email us, we use your name, your email address and whatever you choose to tell us to reply to you and, if you ask, to discuss a programme with you. Our lawful basis is our legitimate interest in answering enquiries. Where you are asking about working with us, it is also the steps needed before entering into a contract. Our email is provided by Google Workspace. We keep enquiries for up to 2 years after our last contact, unless they become part of a client relationship.</p>
 <p>We do not sell your personal information, and we do not use it for automated decisions that have legal or similarly significant effects on you.</p>
-<h2>The free assessment</h2>
+<h2 id="the-free-assessment">The free assessment</h2>
 <p>Links to the free assessment take you to starassess.com. That is a separate service with its own privacy notice, and this notice does not cover it. Please read the starassess.com notice before you start the assessment.</p>
-<h2>Cookies</h2>
+<h2 id="cookies">Cookies</h2>
 <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Cookie</th><th>Set by</th><th>Purpose</th><th>Expires</th><th>Needs your consent?</th></tr></thead><tbody><tr><td><code>sd_consent</code> (stored in your browser’s local storage, not a cookie)</td><td data-label="Set by">stardynamics.io</td><td data-label="Purpose">Remembers your cookie choice</td><td data-label="Expires">6 months</td><td data-label="Needs your consent?">No (strictly necessary)</td></tr><tr><td><code>_ga</code></td><td data-label="Set by">Google Analytics</td><td data-label="Purpose">Distinguishes visitors</td><td data-label="Expires">2 years</td><td data-label="Needs your consent?">Yes</td></tr><tr><td><code>_ga_&lt;ID&gt;</code></td><td data-label="Set by">Google Analytics</td><td data-label="Purpose">Keeps session state</td><td data-label="Expires">2 years</td><td data-label="Needs your consent?">Yes</td></tr></tbody></table></div>
 <p>Cloudflare may also set strictly necessary security cookies, such as <code>__cf_bm</code>, to protect the site from bots. These do not need your consent.</p>
 <p>You can change your mind at any time through <strong>Cookie settings</strong> in the footer of every page. Our fonts are hosted on our own site, so loading them sends no information to third parties.</p>
-<h2>Who we share information with</h2>
+<h2 id="who-we-share-information-with">Who we share information with</h2>
 <p>We use these service providers. Each acts on our instructions as our processor:</p>
 <ul><li>Cloudflare, Inc. (website hosting and security)</li><li>Google Ireland Ltd and Google LLC (Google Analytics and Google Workspace email)</li></ul>
 <p>We may also share information if the law requires it, or with professional advisers.</p>
-<h2>International transfers</h2>
+<h2 id="international-transfers">International transfers</h2>
 <p>Cloudflare and Google may process information in the United States and other countries. Where information leaves the UK, it is protected by the UK Extension to the EU-US Data Privacy Framework, or by the UK International Data Transfer Addendum to the European Commission’s Standard Contractual Clauses.</p>
-<h2>Your rights</h2>
+<h2 id="your-rights">Your rights</h2>
 <p>Under UK data protection law, you have the right to:</p>
 <ul><li>ask for a copy of your information;</li><li>ask us to correct it;</li><li>ask us to delete it;</li><li>ask us to restrict how we use it;</li><li>object to how we use it;</li><li>receive it in a portable format.</li></ul>
 <p>Where we rely on your consent, you can withdraw it at any time. Email <a href="mailto:privacy@stardynamics.io">privacy@stardynamics.io</a> to use any of these rights. We will reply within one month.</p>
 <p>If you are unhappy with how we have handled your information, please contact us first. You also have the right to complain to the Information Commissioner’s Office (ICO) at ico.org.uk or on 0303 123 1113.</p>
-<h2>Changes to this notice</h2>
+<h2 id="changes-to-this-notice">Changes to this notice</h2>
 <p>We will update this notice if how we use information changes. The date at the top shows when it was last updated.</p>
 
   </article>

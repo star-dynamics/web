@@ -2,8 +2,27 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ for L&amp;D Teams | STAR Dynamics™</title>
@@ -12,6 +31,14 @@
 <meta property="og:description" content="Straight answers for L&amp;D professionals: what the STAR Framework® is, how the free assessment works, and how the programmes are run.">
 <meta name="twitter:title" content="FAQ for L&amp;D Teams | STAR Dynamics™">
 <meta name="description" content="Straight answers for L&amp;D professionals: what the STAR Framework® is, how the free assessment works, and how the programmes are run.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAR Dynamics™">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:image" content="https://stardynamics.io/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Straight answers for L&amp;D professionals: what the STAR Framework® is, how the free assessment works, and how the programmes are run.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/faq/">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/star.css">
@@ -25,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -36,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -52,10 +86,30 @@
       "@type": "WebPage",
       "@id": "https://stardynamics.io/faq/",
       "url": "https://stardynamics.io/faq/",
+      "name": "FAQ for L&D Teams | STAR Dynamics™",
+      "description": "Straight answers for L&D professionals: what the STAR Framework® is, how the free assessment works, and how the programmes are run.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
       "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stardynamics.io/faq/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stardynamics.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://stardynamics.io/faq/"
+        }
+      ]
     }
   ]
 }
@@ -64,7 +118,7 @@
 <body>
 <div class="site-chrome">
 <nav>
-  <a href="/" class="nav-logo">STAR Dynamics</a>
+  <a href="/" class="nav-logo">STAR Dynamics™</a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li class="has-dropdown">
@@ -100,7 +154,7 @@
     <li><a href="/books/">Books</a></li>
     <li><a href="/about/">About</a></li>
     <li><a href="/articles/">Articles</a></li>
-    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview" class="nav-cta">Take the free assessment</a></li>
+    <li><a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site" class="nav-cta">Take the free assessment</a></li>
   </ul>
   <button class="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -115,20 +169,20 @@
 <main>
   <article class="compare-wrap">
 
-<h2>What is the STAR Framework®?</h2>
+<h2 id="what-is-the-star-framework">What is the STAR Framework®?</h2>
 <p>The STAR Framework® draws on seven established psychological theories. It gives L&amp;D teams a shared language for how people tend to decide, communicate and work.</p>
-<h2>Is STAR Dynamics™ a personality test?</h2>
+<h2 id="is-star-dynamics-a-personality-test">Is STAR Dynamics™ a personality test?</h2>
 <p>No. STAR Dynamics™ teaches the STAR Framework®, a framework for understanding how people decide, and the assessment at starassess.com is free.</p>
-<h2>How does the STAR Framework® describe people?</h2>
+<h2 id="how-does-the-star-framework-describe-people">How does the STAR Framework® describe people?</h2>
 <p>It describes how people tend to decide in a given situation. It is a shared language for the work, not a label for the person, and it never fixes a person as a type.</p>
-<h2>Where do people take the assessment, and is it free?</h2>
-<p>The assessment and the report are free, and they are taken only at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">starassess.com</a>.</p>
-<h2>Which programmes are open?</h2>
+<h2 id="where-do-people-take-the-assessment-and-is-it-free">Where do people take the assessment, and is it free?</h2>
+<p>The assessment and the report are free, and they are taken only at <a href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">starassess.com</a>.</p>
+<h2 id="which-programmes-are-open">Which programmes are open?</h2>
 <p>STAR Dynamics™ for Marketing and STAR Dynamics™ for Communications are open now – email us to start. STAR Dynamics™ for Customer Service, STAR Dynamics™ for Teams, STAR Dynamics™ for Leadership and STAR Dynamics™ for Coaching are coming soon: email us to register interest. <a href="/programmes/ai/">STAR Dynamics™ for AI</a> is a practical guide on this site.</p>
-<h2>How do I start?</h2>
+<h2 id="how-do-i-start">How do I start?</h2>
 <p>Take the free assessment if you wish, then email us about a programme. There is no booking tool.</p>
 <div class="cta-row">
-  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=preview">Take the free assessment</a>
+  <a class="primary" href="https://starassess.com/?utm_source=stardynamics.io&amp;utm_medium=referral&amp;utm_campaign=site">Take the free assessment</a>
   <a href="mailto:david@stardynamics.io">Email us about a programme</a>
 </div>
 
