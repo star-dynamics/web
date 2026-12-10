@@ -884,6 +884,8 @@ body, main, .page-hero, .home-hero { background-color: var(--ivory); }
   max-width: 34em;
   margin: 0 auto 18px;
 }
+.home-hero .lede a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.home-hero .lede a:hover { color: var(--gold-dark); }
 .home-hero .hero-status {
   text-align: center;
   font-size: 11px;
