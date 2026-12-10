@@ -2,8 +2,27 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Behavioural Training for L&amp;D Teams</title>
@@ -33,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -44,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",

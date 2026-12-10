@@ -2,23 +2,42 @@
 <html lang="en-GB">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});(function(){try{var c=JSON.parse(localStorage.getItem('sd_consent')||'null');if(c&&c.v==='granted'&&Date.now()-c.t<15768e6){gtag('consent','update',{'analytics_storage':'granted'});}}catch(e){}})();</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q35Q0DK15L');</script>
+<script>
+if (location.hostname === "stardynamics.io") {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=G-Q35Q0DK15L";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-Q35Q0DK15L");
+  document.addEventListener("click", function (event) {
+    var node = event.target;
+    var link = node && node.closest ? node.closest("a") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("starassess.com") !== -1) {
+      gtag("event", "assessment_click", {link_url: link.href, page_path: location.pathname});
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", {link_url: link.href, page_path: location.pathname});
+    }
+  });
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STAR Dynamics™: Training for UK L&amp;D Teams</title>
 <meta property="og:title" content="STAR Dynamics™: Training for UK L&amp;D Teams">
 <meta property="og:url" content="https://stardynamics.io/">
-<meta property="og:description" content="Six role-based programmes for UK L&amp;D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.">
+<meta property="og:description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
 <meta name="twitter:title" content="STAR Dynamics™: Training for UK L&amp;D Teams">
-<meta name="description" content="Six role-based programmes for UK L&amp;D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.">
+<meta name="description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STAR Dynamics™">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://stardynamics.io/og-default.png">
 <meta name="twitter:image" content="https://stardynamics.io/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="Six role-based programmes for UK L&amp;D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.">
+<meta name="twitter:description" content="STAR Dynamics™ is behavioural science training for UK L&amp;D teams: six role-based programmes on one shared Framework, created by David Chadderton.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://stardynamics.io/">
 <link rel="stylesheet" href="/fonts.css">
@@ -33,9 +52,14 @@
     {
       "@type": "Organization",
       "@id": "https://stardynamics.io/#organization",
-      "name": "STAR Dynamics Consulting Ltd",
+      "name": "STAR Dynamics",
+      "legalName": "STAR Dynamics Consulting Ltd",
       "alternateName": "STAR Dynamics",
       "url": "https://stardynamics.io/",
+      "description": "STAR Dynamics is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
+      "founder": {
+        "@id": "https://stardynamics.io/about/david-chadderton/#person"
+      },
       "email": "david@stardynamics.io",
       "address": {
         "@type": "PostalAddress",
@@ -44,7 +68,9 @@
         "postalCode": "WC2H 9JQ",
         "addressCountry": "GB"
       },
-      "legalName": "STAR Dynamics Consulting Ltd"
+      "sameAs": [
+        "https://starassess.com/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -61,7 +87,7 @@
       "@id": "https://stardynamics.io/",
       "url": "https://stardynamics.io/",
       "name": "STAR Dynamics™: Training for UK L&D Teams",
-      "description": "Six role-based programmes for UK L&D teams – Marketing, Customer Service, Communications, Teams, Leadership and Coaching – on one shared Framework.",
+      "description": "STAR Dynamics™ is behavioural science training for UK L&D teams: six role-based programmes on one shared Framework, created by David Chadderton.",
       "isPartOf": {
         "@id": "https://stardynamics.io/#website"
       },
